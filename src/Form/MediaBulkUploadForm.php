@@ -554,7 +554,7 @@ class MediaBulkUploadForm extends FormBase {
       ->getTargetFieldName($mediaType);
     return [
       'bundle' => $mediaType->id(),
-      'name' => $fileInfo['filename'],
+      'name' => $fileInfo['basename'],
       $targetFieldName => [
         'target_id' => $file->id(),
         'title' => $fileInfo['filename'],
