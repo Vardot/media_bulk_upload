@@ -2,6 +2,8 @@
 
 namespace Drupal\media_bulk_upload\Form;
 
+use Drupal\Component\Utility\DeprecationHelper;
+use Drupal\Core\Utility\Error;
 use Drupal;
 use Drupal\Component\Utility\Bytes;
 use Drupal\Component\Utility\Environment;
@@ -405,7 +407,7 @@ class MediaBulkUploadForm extends FormBase {
         ]
       );
     } catch (Exception $e) {
-      watchdog_exception('media_bulk_upload', $e);
+      DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '10.1.0', fn() => Error::logException(\Drupal::logger('media_bulk_upload'), $e), fn() => watchdog_exception('media_bulk_upload', $e));
     }
   }
 
@@ -664,7 +666,7 @@ class MediaBulkUploadForm extends FormBase {
             $file_system->delete($uploaded_file['path']);
           }
           catch (Exception $e) {
-            watchdog_exception('media_bulk_upload', $e);
+            DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '10.1.0', fn() => Error::logException(\Drupal::logger('media_bulk_upload'), $e), fn() => watchdog_exception('media_bulk_upload', $e));
           }
         }
       }
