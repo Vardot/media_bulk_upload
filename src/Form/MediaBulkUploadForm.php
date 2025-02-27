@@ -413,7 +413,7 @@ class MediaBulkUploadForm extends FormBase {
       $media->save();
       $context['results'][] = $id;
 
-      $context['message'] = $this->t('Proccesing file @id.',
+      $context['message'] = $this->t('Processing file @id.',
         [
           '@id' => $id,
         ]
