@@ -173,7 +173,7 @@ class MediaBulkUploadForm extends FormBase {
    *
    * @throws \Exception
    */
-  public function buildForm(array $form, FormStateInterface $form_state, MediaBulkConfigInterface $media_bulk_config = NULL) {
+  public function buildForm(array $form, FormStateInterface $form_state, ?MediaBulkConfigInterface $media_bulk_config = NULL) {
     $mediaBulkConfig = $media_bulk_config;
 
     if ($mediaBulkConfig === NULL) {
