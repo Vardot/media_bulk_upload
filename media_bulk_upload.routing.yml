@@ -2,7 +2,7 @@ media_bulk_upload.upload_form:
   path: '/media/bulk-upload/{media_bulk_config}'
   defaults:
     _form: '\Drupal\media_bulk_upload\Form\MediaBulkUploadForm'
-    _title: 'Multiple upload'
+    _title_callback: '\Drupal\media_bulk_upload\Form\MediaBulkUploadForm::getTitle'
   requirements:
     _custom_access: '\Drupal\media_bulk_upload\Controller\MediaBulkUploadController::accessForm'
   options:
@@ -14,7 +14,7 @@ media_bulk_upload.upload_form:
 media_bulk_upload.list:
   path: '/media/bulk-upload'
   defaults:
-    _title: 'Bulk upload media'
+    _title: 'Bulk media upload'
     _controller: '\Drupal\media_bulk_upload\Controller\MediaBulkUploadController::addLinksList'
   requirements:
     _custom_access: '\Drupal\media_bulk_upload\Controller\MediaBulkUploadController::accessList'
@@ -25,7 +25,7 @@ entity.media_bulk_config.collection:
   path: '/admin/config/media/media-bulk-config'
   defaults:
     _entity_list: 'media_bulk_config'
-    _title: 'Bulk upload media'
+    _title: 'Media bulk upload settings'
   requirements:
     _permission: 'administer media_bulk_upload configuration'
   options:
@@ -39,4 +39,4 @@ media_bulk_upload.add:
   requirements:
     _permission: 'administer media_bulk_upload configuration'
   options:
-      _admin_route: TRUE
+    _admin_route: TRUE

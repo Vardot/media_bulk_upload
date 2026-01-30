@@ -23,7 +23,7 @@ media, just configure the form mode chosen in your configuration for
 each media type. It has a fallback to the default form if the selected
 mode is not found in one of the media types. The fields are then shown
 based on the fact that they are shared between all the selected media
-types in the configured bulk upoad form.
+types in the configured bulk upload form.
 
 ## Future plans:
 - Test coverage.

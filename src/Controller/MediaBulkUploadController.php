@@ -13,7 +13,7 @@ use Drupal\media_bulk_upload\Entity\MediaBulkConfigInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * Class MediaUploadController.
+ * Implementation of custom Media Upload Controller.
  *
  * @package Drupal\media_upload\Controller
  */
@@ -116,6 +116,8 @@ class MediaBulkUploadController extends ControllerBase {
    *   User to validate access on.
    *
    * @return \Drupal\Core\Access\AccessResultAllowed|\Drupal\Core\Access\AccessResultForbidden
+   *   Access result (allowed/forbidden).
+   *
    * @throws \Drupal\Component\Plugin\Exception\InvalidPluginDefinitionException
    */
   public function accessList(AccountInterface $account) {
@@ -144,11 +146,12 @@ class MediaBulkUploadController extends ControllerBase {
    *   The media bulk config entity the upload form belongs to.
    *
    * @return \Drupal\Core\Access\AccessResultAllowed|\Drupal\Core\Access\AccessResultForbidden
+   *   Access result (allowed/forbidden).
    */
   public function accessForm(AccountInterface $account, MediaBulkConfigInterface $media_bulk_config) {
-        $mediaBulkConfigId = $media_bulk_config->id();
+    $mediaBulkConfigId = $media_bulk_config->id();
 
-    if(!$account->hasPermission("use $mediaBulkConfigId bulk upload form")) {
+    if (!$account->hasPermission("use $mediaBulkConfigId bulk upload form")) {
       return AccessResult::forbidden('Media Bulk Upload form is not accessible for the user.');
     }
 
