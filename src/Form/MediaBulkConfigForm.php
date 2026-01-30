@@ -9,7 +9,9 @@ use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\StreamWrapper\PrivateStream;
+use Drupal\Core\Url;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Drupal\Core\StreamWrapper\StreamWrapperManager;
 
 /**
@@ -80,6 +82,18 @@ class MediaBulkConfigForm extends EntityForm implements ContainerInjectionInterf
   public function form(array $form, FormStateInterface $form_state) {
     $form = parent::form($form, $form_state);
 
+    $mediaTypeStorage = $this->entityTypeManager->getStorage('media_type');
+    $mediaTypes = $mediaTypeStorage->loadMultiple();
+
+    if (empty($mediaTypes)) {
+      $this->messenger->addWarning($this->t(
+        '<em>Media Bulk Upload</em> requires media types to be configured. No media types have been found. Please add a media type first (image, document, etc).'
+      ));
+
+      $response = new RedirectResponse(Url::fromRoute('entity.media_type.collection')->toString());
+      $response->send();
+    }
+
     /** @var \Drupal\media_bulk_upload\Entity\MediaBulkConfigInterface $mediaBulkConfig */
     $mediaBulkConfig = $this->entity;
 
@@ -124,7 +138,7 @@ class MediaBulkConfigForm extends EntityForm implements ContainerInjectionInterf
         can be enriched with fields that are available, improving the speed and
         usability to add (meta)data to your media entities.'),
       '#options' => $this->entityDisplayRepository->getFormModeOptions('media'),
-      "#empty_option" => t('- None -'),
+      "#empty_option" => $this->t('- None -'),
       '#default_value' => $mediaBulkConfig->get('form_mode'),
     ];
 
