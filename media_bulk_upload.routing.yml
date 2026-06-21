@@ -21,6 +21,16 @@ media_bulk_upload.list:
   options:
     _admin_route: TRUE
 
+entity.media_bulk_config.canonical:
+  path: '/admin/config/media/media-bulk-config/{media_bulk_config}/edit'
+  defaults:
+    _entity_form: media_bulk_config.edit
+    _title: 'Edit media bulk upload configuration'
+  requirements:
+    _permission: 'administer media_bulk_upload configuration'
+  options:
+    _admin_route: TRUE
+
 entity.media_bulk_config.collection:
   path: '/admin/config/media/media-bulk-config'
   defaults:

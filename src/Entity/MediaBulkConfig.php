@@ -39,7 +39,7 @@ use Drupal\Core\Config\Entity\ConfigEntityBase;
  *     "upload_location",
  *   },
  *   links = {
- *     "canonical" = "/admin/config/media/media-bulk-config/{media_bulk_config}",
+ *     "canonical" = "/admin/config/media/media-bulk-config/{media_bulk_config}/edit",
  *     "add-form" = "/admin/config/media/media-bulk-config/add",
  *     "edit-form" = "/admin/config/media/media-bulk-config/{media_bulk_config}/edit",
  *     "delete-form" = "/admin/config/media/media-bulk-config/{media_bulk_config}/delete",
