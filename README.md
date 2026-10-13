@@ -6,15 +6,12 @@ Media Bulk Upload enables content editors to upload multiple files at once and a
 There's an option to use [DropzoneJS](http://www.drupal.org/project/dropzonejs) to quickly upload multiple files.
 
 ## Installation
-
-Use composer to manage installation and updates:
-```
-composer require drupal/media_bulk_upload
-```
+It's recomended to use composer to manage installation and updates. [Read more about extending Drupal here](https://www.drupal.org/docs/extending-drupal/installing-modules)
 
 ## Configuration
 * Create new media bulk upload form via configuration page `/admin/config/media/media-bulk-config`
 * Apply permissions to user roles to allow access to each media bulk upload forms
+* Bulk upload forms for users are  page: `/media/bulk-upload`
 
 Note:
 
@@ -25,4 +22,9 @@ Note:
 type with the highest maximum upload size.
 
 * There's an option to select form mode to populate media fields
-Bulk upload forms for users are  page: /media/bulk-upload
+
+## Creators
++ Jeffrey Bertoen (@jbertoen) drupal.org/u/jbertoen
++ Marnix van Balgooi (@mirnaxvb) drupal.org/u/mirnaxvb
+
+
