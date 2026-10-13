@@ -1,4 +1,4 @@
-# About Media Bulk Upload
+# About
 
 [Media Bulk Upload @ Drupal.org](https://www.drupal.org/project/media_bulk_upload)
 
