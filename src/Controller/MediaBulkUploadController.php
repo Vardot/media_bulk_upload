@@ -151,7 +151,22 @@ class MediaBulkUploadController extends ControllerBase {
   public function accessForm(AccountInterface $account, MediaBulkConfigInterface $media_bulk_config) {
     $mediaBulkConfigId = $media_bulk_config->id();
 
-    if (!$account->hasPermission("use $mediaBulkConfigId bulk upload form")) {
+    // Check if the user has permission to create media of any of
+    // the media types defined in the media bulk config.
+    $can_create_media = FALSE;
+    $access_handler = $this->entityTypeManager->getAccessControlHandler('media');
+    foreach ($media_bulk_config->get('media_types') as $media_type_id) {
+      if ($media_type_id == 0) {
+        continue;
+      }
+
+      if ($access_handler->createAccess($media_type_id, $account)) {
+        $can_create_media = TRUE;
+        break;
+      }
+    }
+
+    if (!$can_create_media || !$account->hasPermission("use $mediaBulkConfigId bulk upload form")) {
       return AccessResult::forbidden('Media Bulk Upload form is not accessible for the user.');
     }
 

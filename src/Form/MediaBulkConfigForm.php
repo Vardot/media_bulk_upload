@@ -183,19 +183,19 @@ class MediaBulkConfigForm extends EntityForm implements ContainerInjectionInterf
       $scheme = $this->streamWrapperManager::getScheme($upload_location) ?? NULL;
 
       if (empty($upload_location)) {
-        $upload_location_error = t('No upload location provided.');
+        $upload_location_error = $this->t('No upload location provided.');
       }
       elseif ($scheme && str_starts_with($upload_location, 'private://') && !PrivateStream::basePath()) {
-        $upload_location_error = t('You need to configure and set up your private files directory before you can use it for Media Bulk Uploads.');
+        $upload_location_error = $this->t('You need to configure and set up your private files directory before you can use it for Media Bulk Uploads.');
       }
       elseif ($scheme && str_starts_with($upload_location, 'temporary://')) {
         if (!$this->fileSystem->getTempDirectory()) {
-          $upload_location_error = t('You need to configure and set up your temporary files directory before you can use it for Media Bulk Uploads.');
+          $upload_location_error = $this->t('You need to configure and set up your temporary files directory before you can use it for Media Bulk Uploads.');
         }
       }
       elseif (!$scheme ||
         !$this->streamWrapperManager->isValidScheme($scheme)) {
-        $upload_location_error = t('Invalid scheme provided. Standard schemes include public://, private:// or temporary://');
+        $upload_location_error = $this->t('Invalid scheme provided. Standard schemes include public://, private:// or temporary://');
       }
 
       // Create the directory and give it the permissions needed.

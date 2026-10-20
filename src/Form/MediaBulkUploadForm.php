@@ -122,6 +122,13 @@ class MediaBulkUploadForm extends FormBase {
   protected $fileSystem;
 
   /**
+   * The access control handler for media entities.
+   *
+   * @var \Drupal\Core\Access\AccessControlHandlerInterface
+   */
+  protected $accessControlHandler;
+
+  /**
    * Constructs a new BulkMediaUploadForm.
    *
    * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entityTypeManager
@@ -170,6 +177,7 @@ class MediaBulkUploadForm extends FormBase {
     $this->loggerFactory = $loggerFactory;
     $this->moduleHandler = $moduleHandler;
     $this->fileSystem = $fileSystem;
+    $this->accessControlHandler = $entityTypeManager->getAccessControlHandler('media');
   }
 
   /**
@@ -229,6 +237,10 @@ class MediaBulkUploadForm extends FormBase {
     $mediaTypeLabels = [];
 
     foreach ($mediaTypes as $mediaType) {
+      // Check if current user has permission to create media of this type.
+      if (!$this->accessControlHandler->createAccess($mediaType->id(), $this->currentUser)) {
+        continue;
+      }
       $extensions = $mediaTypeManager->getMediaTypeExtensions($mediaType);
       natsort($extensions);
       $this->addAllowedExtensions($extensions);
@@ -537,6 +549,19 @@ class MediaBulkUploadForm extends FormBase {
 
     $mediaTypes = array_intersect_key($matchingMediaTypes, $allowedMediaTypes);
     $mediaType = reset($mediaTypes);
+
+    // Check if user has permission to create media of this type.
+    $can_create = $this->accessControlHandler->createAccess($mediaType->id(), $this->currentUser);
+    if (!$can_create) {
+      $this->messenger()->addError(
+        $this->t('You do not have permission to create media of type @media_type for file @filename.',
+        [
+          '@media_type' => $mediaType->label(),
+          '@filename' => $filename,
+        ])
+      );
+      throw new \Exception("You do not have permission to create media of type " . $mediaType->label() . " for file $filename.");
+    }
 
     if (!$this->validateFileSize($mediaType, $file)) {
       $fileSizeSetting = $this->mediaSubFormManager->getMediaTypeManager()
