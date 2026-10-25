@@ -13,6 +13,9 @@ media_bulk_upload.media_bulk_config.*:
     media_types:
       type: sequence
       label: 'Media Types'
+      sequence:
+        type: string
+        label: 'Media type ID'
     form_mode:
       label: 'Form Mode'
       type: string
